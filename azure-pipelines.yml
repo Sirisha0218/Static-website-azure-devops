@@ -1,0 +1,29 @@
+trigger:
+- main
+
+variables:
+  deployPath: "/var/www/html"
+
+pool:
+  name: "linux-hosted-agent-pool"   # my self-hosted agent pool name
+
+steps:
+- checkout: self
+  displayName: "Checkout source code"
+
+# Copy files to VM
+- task: CopyFilesOverSSH@0
+  inputs:
+    sshEndpoint: "ubuntu-nginx-ssh"   # name of my service connection
+    sourceFolder: "$(Build.SourcesDirectory)"
+    contents: "**"
+    targetFolder: "$(deployPath)"
+
+# Verify deployment
+- task: SSH@0
+  inputs:
+    sshEndpoint: "ubuntu-nginx-ssh"
+    runOptions: "commands"
+    commands: |
+      ls -l /var/www/html
+      sudo systemctl status nginx
