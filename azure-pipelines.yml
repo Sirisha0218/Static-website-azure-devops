@@ -6,6 +6,8 @@ variables:
 
 pool:
   name: "linux-hosted-agent-pool"   # my self-hosted agent pool name
+  demands:
+  - agent.name -equals aws-agent
 
 steps:
 - checkout: self
