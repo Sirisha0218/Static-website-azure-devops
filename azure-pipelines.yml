@@ -2,7 +2,6 @@ trigger:
 - main
 
 variables:
-  deployPath: "/var/www/html"
 
 pool:
   name: "linux-hosted-agent-pool"   # my self-hosted agent pool name
@@ -16,10 +15,20 @@ steps:
 # Copy files to VM
 - task: CopyFilesOverSSH@0
   inputs:
-    sshEndpoint: "ubuntu-nginx-ssh"   # name of my service connection
+    sshEndpoint: "ubuntu-nginx-ssh"
     sourceFolder: "$(Build.SourcesDirectory)"
     contents: "**"
-    targetFolder: "$(deployPath)"
+    targetFolder: "/home/ubuntu/deploy"
+
+- task: SSH@0
+  inputs:
+    sshEndpoint: "ubuntu-nginx-ssh"
+    runOptions: "commands"
+    commands: |
+      sudo rm -rf /var/www/html/*
+      sudo cp -r /home/ubuntu/deploy/* /var/www/html/
+      sudo chown -R www-data:www-data /var/www/html
+
 
 # Verify deployment
 - task: SSH@0
