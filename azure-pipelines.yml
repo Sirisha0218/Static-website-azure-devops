@@ -1,8 +1,6 @@
 trigger:
 - main
 
-variables:
-
 pool:
   name: "linux-hosted-agent-pool"   # my self-hosted agent pool name
   demands:
