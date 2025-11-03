@@ -54,4 +54,30 @@ It was completed as part of my second assignment to practice **Infrastructure as
 ---
 
 ## 📂 Repository Structure
+├── main.tf # Terraform configuration
+├── inventory.ini # Ansible inventory
+├── site.yml # Ansible playbook for Nginx 
+├── azure-pipelines.yml # Azure DevOps pipeline definition └
+── README.md # Project documentation
+
+
+---
+
+## 🌐 Outcome
+
+- Fully automated provisioning, configuration, and deployment pipeline.
+- Static website served via Nginx on AWS EC2.
+- CI/CD pipeline in Azure DevOps ensures every commit to `main` redeploys the site.
+
+---
+
+## 📖 Lessons Learned
+
+- How to manage AWS infrastructure with Terraform.
+- Using Ansible for server configuration and automation.
+- Setting up self‑hosted agents in Azure DevOps.
+- Building end‑to‑end CI/CD pipelines with SSH service connections.
+
+---
+
 
